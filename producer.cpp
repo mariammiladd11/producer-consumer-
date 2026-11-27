@@ -9,6 +9,7 @@
 #include <sys/stat.h>
 #include <semaphore.h>
 #include <random>
+#include <cerrno>
 
 using namespace std;
 
