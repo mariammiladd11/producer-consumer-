@@ -9,6 +9,7 @@
 #include <sys/stat.h>
 #include <semaphore.h>
 #include <iomanip>
+#include <signal.h>
 
 using namespace std;
 
@@ -135,9 +136,13 @@ void drawTable() {
 }
 
 
-
+void stop(int) {
+    shm_unlink("/price_shm");
+    exit(0);
+}
 
 int main(int argc, char* argv[]) {
+signal(SIGINT, stop);
 
     if (argc != 2) {
         fprintf(stderr, "Usage: ./consumer <buffer_size>\n");
